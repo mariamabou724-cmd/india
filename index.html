@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon planning</title>
+  <link rel="stylesheet" href="https://pyscript.net/releases/2025.3.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2025.3.1/core.js"></script>
+  <style>
+    :root { color-scheme: light dark; --fond:#eef0ff; --carte:#fff; --texte:#1d1b3a; --accent:#5b4be0; }
+    @media (prefers-color-scheme: dark) { :root { --fond:#15132b; --carte:#232042; --texte:#f1efff; --accent:#a99cff; } }
+    body { margin:0 auto; max-width:30rem; padding:1.5rem 1rem; font-family:system-ui,sans-serif; background:var(--fond); color:var(--texte); }
+    input, button { font:inherit; padding:.7rem; border-radius:.6rem; border:1px solid var(--accent); }
+    form { display:flex; gap:.4rem; }
+    #tache { flex:1; min-width:0; }
+    button { background:var(--accent); color:var(--fond); }
+    ul { list-style:none; padding:0; }
+    li { display:flex; align-items:center; gap:.7rem; background:var(--carte); padding:.8rem; margin:.5rem 0; border-radius:.8rem; }
+    li span { flex:1; overflow-wrap:anywhere; }
+    li.fait span { text-decoration:line-through; opacity:.5; }
+    input[type=checkbox] { width:1.4rem; height:1.4rem; accent-color:var(--accent); }
+    progress { width:100%; accent-color:var(--accent); }
+  </style>
+</head>
+<body>
+  <h1>Mon planning du jour</h1>
+  <p id="message">Chargement…</p>
+  <progress id="barre" value="0" max="1"></progress>
+  <form id="formulaire">
+    <input type="time" id="heure" required aria-label="Heure">
+    <input id="tache" placeholder="Ex : me réveiller" required aria-label="Tâche">
+    <button>Ajouter</button>
+  </form>
+  <ul id="liste"></ul>
+  <script type="mpy" src="./main.py"></script>
+</body>
+</html>
